@@ -1,0 +1,20 @@
+--- #ansible project etc
+- hosts: all #this defined in a invetory file hosts too
+  connection: ssh
+  user: ansible #also created user ansible to perform this task too
+  become: yes #use sudo priviliege too
+  tasks:
+    - name: installing nginx etc
+      yum:
+        name: nginx #here installing nginx on node to
+        state: present
+    - name: copying file etc
+      copy:
+        src: "/home/ansible/ansible4/index.html" #here copying file from local to node server to
+        dest: "/var//var/www/html/"
+      notify: "start nginx etc"
+  handlers:
+    - name: "start nginx etc"
+      service:
+        name: nginx
+        state: started #here starting nginx server on 80 port of nodes to
